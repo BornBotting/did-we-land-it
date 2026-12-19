@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a0a">
+<title>Did we land it?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--fondo:#0b0a0a;--carta:#161519;--alto:#222127;--linea:#2f2e35;--testo:#f4f0e9;--muto:#a19e99;--arancio:#ff6a1a;--snow:#a99bf2;--wake:#35bdf0;--titolo:'Archivo',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--testo);font:16px/1.45 'Geist',system-ui,sans-serif}
+main,header,footer{max-width:620px;margin:0 auto;padding:0 16px}
+header{padding-top:26px}
+h1,h2,dialog h3{font-family:var(--titolo);font-stretch:125%;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(30px,9.5vw,50px);line-height:1;margin:0}
+.sub{margin:14px 0 0;color:var(--muto)}
+.scena{display:block;width:100%;height:auto;margin:14px 0 18px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--linea);background:var(--alto);border-radius:999px;padding:8px 16px;font-weight:600}
+button.primario{background:var(--arancio);border-color:var(--arancio);color:#140a04;box-shadow:0 8px 28px #ff6a1a55}
+main>.barra>.primario{width:100%;padding:15px;margin-bottom:10px}
+button.piatto{border:0;background:none;padding:4px 6px;color:var(--muto);font-weight:500}
+button.piatto:hover{color:var(--testo)}
+button[aria-pressed=true]{background:var(--testo);border-color:var(--testo);color:var(--fondo)}
+:focus-visible{outline:2px solid var(--arancio);outline-offset:2px}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.gruppo{display:flex;gap:6px;flex-wrap:wrap}
+select{border:1px solid var(--linea);border-radius:999px;padding:8px 12px;background:var(--alto)}
+.chi{margin:14px 0;font-size:14px;color:var(--muto)}
+.chi b{color:var(--testo)}
+.chi .piatto{color:var(--arancio)}
+article{background:var(--carta);border:1px solid var(--linea);border-radius:20px;padding:14px;margin:12px 0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px}
+article.nascosto{opacity:.5}
+.voto{align-self:start;border-radius:16px;padding:9px 0;display:flex;flex-direction:column;align-items:center;line-height:1.25;font-family:var(--mono)}
+.voto[aria-pressed=true]{background:var(--arancio);border-color:var(--arancio);color:#140a04}
+h2{font-size:16px;line-height:1.2;margin:6px 0;overflow-wrap:anywhere}
+p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+article p{color:#cbc7c0}
+img{max-width:100%;border-radius:14px;display:block;margin:8px 0}
+.meta{font:12px/1.6 var(--mono);color:var(--muto)}
+.tag{display:inline-block;font:600 11px/1.8 var(--mono);text-transform:uppercase;background:var(--alto);border-radius:999px;padding:0 9px;margin:0 4px 2px 0}
+.tag.snow{color:var(--snow)}
+.tag.wake{color:var(--wake)}
+.stato.val{color:var(--testo);border:1px solid var(--muto)}
+.stato.lav{color:var(--arancio);border:1px solid var(--arancio)}
+.stato.ok{background:var(--arancio);color:#140a04}
+.commenti{grid-column:1/-1;border-top:1px solid var(--linea);padding-top:8px}
+.commento{margin:8px 0}
+.risposta{margin-left:18px;border-left:2px solid var(--arancio);padding-left:10px}
+.riga{display:flex;gap:6px;margin:8px 0}
+.riga input{flex:1;min-width:0}
+input[type=text],input[type=password],textarea{width:100%;border:1px solid var(--linea);border-radius:14px;background:var(--fondo);padding:10px 12px}
+input[type=file]{max-width:100%}
+input[type=radio]{accent-color:var(--arancio)}
+dialog{border:1px solid var(--linea);border-radius:24px;background:var(--carta);color:var(--testo);width:min(460px,94vw);padding:22px}
+dialog::backdrop{background:#000c}
+dialog h3{font-size:21px;margin:0 0 12px}
+label{display:block;margin:12px 0 5px;font-weight:600}
+label.scelta{display:inline-block;font-weight:500;margin-right:14px}
+.azioni{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.errore{color:var(--arancio);font-weight:600;min-height:1.4em;margin:6px 0 0}
+.vuoto{text-align:center;padding:30px 0;color:var(--muto)}
+footer{padding-top:8px;padding-bottom:40px;font-size:13px;text-align:center;color:var(--muto)}
+/* forme a tavola */
+article{border-radius:36px;padding:18px 16px}
+.voto{min-height:96px;justify-content:center;border-radius:999px;position:relative}
+.voto::before,.voto::after{content:"";position:absolute;left:14px;right:14px;height:4px;border-radius:9px;background:currentColor;opacity:.35;transform:rotate(-12deg)}
+.voto::before{top:13px}
+.voto::after{bottom:13px}
+main>.barra>.primario{position:relative;padding:18px 60px}
+main>.barra>.primario::before,main>.barra>.primario::after{content:"";position:absolute;top:50%;width:16px;height:22px;margin-top:-11px;background:radial-gradient(circle,#140a04 2.5px,transparent 3px) 0 0/8px 11px}
+main>.barra>.primario::before{left:22px}
+main>.barra>.primario::after{right:22px}
+.tag.snow::before,.tag.wake::before{content:"";display:inline-block;width:14px;height:5px;margin-right:5px;background:currentColor;border-radius:9px;transform:rotate(-30deg);vertical-align:2px}
+.tag.wake::before{border-radius:3px 9px}
+input[type=text],input[type=password]{border-radius:999px;padding:10px 16px}
+textarea{border-radius:22px !important}
+img{border-radius:24px}
+dialog{border-radius:38px;padding:26px 22px}
+dialog h3::after,footer::before{content:"";display:block;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12'%3E%3Cpath d='M0 6Q10 0 20 6T40 6' fill='none' stroke='%2335bdf0' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x}
+dialog h3::after{width:80px;margin-top:6px}
+footer::before{margin:14px 0 6px;opacity:.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>Did we<br>land it?</h1>
+  <p class="sub">La bacheca dei rider di snowboard e wakeboard. Dicci cosa migliorare in Land It!</p>
+  <svg class="scena" viewBox="0 0 360 170" aria-hidden="true">
+    <path d="M18 138 L92 52 Q98 46 104 53 L122 74 L152 34 Q158 27 164 35 L236 138Z" fill="#17161e" stroke="#a99bf2" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M139 52 L152 34 Q158 27 164 35 L177 53 L167 49 L158 58 L150 48Z" fill="#a99bf2"/>
+    <path d="M94 88 Q180 -22 290 66" fill="none" stroke="#a19e99" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9"/>
+    <!-- kicker neve -->
+    <path d="M4 142 Q60 138 92 88 Q98 84 100 92 L100 142Z" fill="#ff6a1a"/>
+    <path d="M36 142 Q70 132 92 102 M64 142 Q80 134 92 122" fill="none" stroke="#140a04" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>
+    <path d="M2 143 H212" stroke="#f4f0e9" stroke-width="4" stroke-linecap="round"/>
+    <!-- snowboard -->
+    <g transform="translate(170 35) rotate(-14)">
+      <rect x="-44" y="-8" width="88" height="16" rx="8" fill="#f4f0e9"/>
+      <path d="M-30 -8 L-18 8 M-22 -8 L-10 8" stroke="#ff6a1a" stroke-width="4"/>
+      <rect x="-5" y="-14" width="9" height="12" rx="4" fill="#a99bf2"/>
+      <rect x="18" y="-14" width="9" height="12" rx="4" fill="#a99bf2"/>
+    </g>
+    <!-- wakeboard -->
+    <g transform="translate(296 58) rotate(22)">
+      <path d="M-34 -9 Q0 -15 34 -9 Q40 0 34 9 Q0 15 -34 9 Q-40 0 -34 -9Z" fill="#35bdf0"/>
+      <path d="M-30 0 H30" stroke="#0b0a0a" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="-20" y="-20" width="13" height="16" rx="6" fill="#f4f0e9"/>
+      <rect x="8" y="-20" width="13" height="16" rx="6" fill="#f4f0e9"/>
+      <path d="M-30 11 l4 8 5 -7Z M26 12 l5 7 4 -8Z" fill="#35bdf0"/>
+    </g>
+    <!-- rampa sull'acqua -->
+    <path d="M232 140 Q290 136 338 98 Q346 94 346 104 L346 140Z" fill="#222127" stroke="#35bdf0" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M276 134 L338 106" stroke="#ff6a1a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M214 143 q11 -7 22 0 t22 0 t22 0 t22 0 t22 0 t22 0 M232 156 q11 -7 22 0 t22 0 t22 0 t22 0 t22 0" fill="none" stroke="#35bdf0" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+</header>
+<main>
+  <div class="barra">
+    <button class="primario" data-az="nuovo">+ Nuovo post</button>
+    <div class="gruppo" id="ordine"></div>
+  </div>
+  <div class="barra" style="margin-top:10px">
+    <div class="gruppo" id="sport"></div>
+    <select id="tipo" aria-label="Filtra per tipo"><option value="">Tutti i tipi</option><option>idea</option><option>bug</option><option>altro</option></select>
+  </div>
+  <div class="chi" id="chi"></div>
+  <div id="lista"></div>
+</main>
+<footer>
+  <p>Prototipo dimostrativo: i contenuti sono inventati e restano solo su questo dispositivo.</p>
+  <button class="piatto" data-az="mod">Moderatore</button>
+  <button class="piatto" data-az="privacy">Privacy</button>
+  <button class="piatto" data-az="azzera">Azzera demo</button>
+</footer>
+<dialog id="finestra"></dialog>
+
+<script>
+const CHIAVE='dwli-demo-v1', ORA=36e5;
+const STATI={'':'Nessuno stato',val:'In valutazione',lav:'In lavorazione',ok:'Landed'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+function esempi(){
+  const t=h=>Date.now()-h*ORA;
+  const post=(title,body,sport,type,author,up,h,status='',comments=[])=>({id:id(),title,body,sport,type,author,up,ts:t(h),status,comments,photo:'',voted:false,reports:0,hidden:false});
+  const com=(author,text,h,replies=[])=>({id:id(),author,text,ts:t(h),replies,reports:0,hidden:false});
+  return [
+    post('Classifiche per park di casa','Vorrei aprire la classifica e vedere subito il mio park.','entrambi','idea','marta_fs',42,30,'lav',[com('teo180','Sì, e magari con i park vicini.',20,[com('marta_fs','Anche quello!',18)])]),
+    post('Filtro snow / wake nel feed','D’estate voglio vedere solo wake.','wake','idea','gigi.wake',31,70,'val'),
+    post('Il video si blocca con poco segnale','In seggiovia resta fermo al primo fotogramma.','snow','bug','nina_fakie',17,8,'',[com('lollo','Capita anche a me.',5)]),
+    post('Sfida della settimana','Un trick scelto ogni lunedì, tutti lo provano.','entrambi','idea','ale_540',26,120,'ok'),
+    post('Nomi dei trick più leggibili','Alcuni si tagliano sugli schermi piccoli.','snow','altro','pietro',9,200,'ok')
+  ];
+}
+
+function leggi(){try{return JSON.parse(localStorage.getItem(CHIAVE))}catch{return null}}
+let dati=leggi()||{posts:esempi(),utente:null};
+let vista={ordine:'hot',sport:'',mod:false,aperti:new Set()};
+
+function salva(){
+  try{localStorage.setItem(CHIAVE,JSON.stringify(dati));return true}
+  catch{return false}
+}
+const puoScrivere=()=>dati.utente?.rider===true;
+
+function quando(ts){
+  const h=Math.floor((Date.now()-ts)/ORA);
+  return h<1?'adesso':h<24?h+' h fa':Math.floor(h/24)+' g fa';
+}
+const tuttiCommenti=p=>p.comments.flatMap(c=>[c,...c.replies]);
+const calore=p=>(p.up+tuttiCommenti(p).length*2+1)/Math.pow((Date.now()-p.ts)/ORA+2,.8);
+
+function disegnaCommento(c,p,risposta){
+  if(c.hidden&&!vista.mod) return (c.replies||[]).map(r=>disegnaCommento(r,p,true)).join('');
+  return `<div class="commento ${risposta?'risposta':''}">
+    <div class="meta"><b>${esc(c.author)}</b> · ${quando(c.ts)}${c.hidden?' · nascosto':''}${vista.mod&&c.reports?' · '+c.reports+' segnalazioni':''}</div>
+    <p>${esc(c.text)}</p>
+    ${risposta?'':`<button class="piatto" data-az="rispondi" data-p="${p.id}" data-c="${c.id}">Rispondi</button>`}
+    <button class="piatto" data-az="segnala" data-p="${p.id}" data-c="${c.id}">Segnala</button>
+    ${vista.mod?`<button class="piatto" data-az="nascondi" data-p="${p.id}" data-c="${c.id}">${c.hidden?'Ripristina':'Nascondi'}</button>`:''}
+  </div>`+(c.replies||[]).map(r=>disegnaCommento(r,p,true)).join('');
+}
+
+function disegnaPost(p){
+  const aperto=vista.aperti.has(p.id), n=tuttiCommenti(p).filter(c=>!c.hidden).length;
+  return `<article class="${p.hidden?'nascosto':''}">
+    <button class="voto" data-az="vota" data-p="${p.id}" aria-pressed="${p.voted}" aria-label="Upvote, ${p.up} voti">▲<b>${p.up}</b></button>
+    <div>
+      ${p.status?`<span class="tag stato ${p.status}">${STATI[p.status]}</span>`:''}
+      <h2>${esc(p.title)}</h2>
+      ${p.body?`<p>${esc(p.body)}</p>`:''}
+      ${p.photo?`<img src="${esc(p.photo)}" alt="Foto allegata al post">`:''}
+      <div><span class="tag ${p.sport}">${p.sport}</span><span class="tag">${p.type}</span></div>
+      <div class="meta">${esc(p.author)} · ${quando(p.ts)}${p.hidden?' · nascosto':''}${vista.mod&&p.reports?' · '+p.reports+' segnalazioni':''}</div>
+      <button class="piatto" data-az="apri" data-p="${p.id}" aria-expanded="${aperto}">${n} comment${n===1?'o':'i'}</button>
+      <button class="piatto" data-az="segnala" data-p="${p.id}">Segnala</button>
+      ${vista.mod?`<div class="riga"><select data-stato="${p.id}" aria-label="Stato del post">${Object.entries(STATI).map(([k,v])=>`<option value="${k}" ${k===p.status?'selected':''}>${v}</option>`).join('')}</select><button data-az="nascondi" data-p="${p.id}">${p.hidden?'Ripristina':'Nascondi'}</button></div>`:''}
+    </div>
+    ${aperto?`<div class="commenti">${p.comments.map(c=>disegnaCommento(c,p,false)).join('')}
+      <form class="riga" data-p="${p.id}"><input type="text" maxlength="500" placeholder="Scrivi un commento" aria-label="Scrivi un commento" required><button>Invia</button></form></div>`:''}
+  </article>`;
+}
+
+function disegna(){
+  const bottoni=(az,voci,attivo)=>voci.map(([v,t])=>`<button data-az="${az}" data-v="${v}" aria-pressed="${v===attivo}">${t}</button>`).join('');
+  $('#ordine').innerHTML=bottoni('ordine',[['hot','Hot'],['nuovi','Nuovi'],['top','Top']],vista.ordine);
+  $('#sport').innerHTML=bottoni('sport',[['','Tutto'],['snow','Snow'],['wake','Wake']],vista.sport);
+  const u=dati.utente;
+  $('#chi').innerHTML=(u?`Sei <b>${esc(u.nick)}</b>${u.rider?'':' · solo lettura'} <button class="piatto" data-az="entra">Cambia</button>`:'Stai leggendo. <button class="piatto" data-az="entra">Entra per scrivere e votare</button>')+(vista.mod?' · <b>Modalità moderatore</b> <button class="piatto" data-az="esci">Esci</button>':'');
+  const tipo=$('#tipo').value;
+  const ordini={hot:(a,b)=>calore(b)-calore(a),nuovi:(a,b)=>b.ts-a.ts,top:(a,b)=>b.up-a.up};
+  const posts=dati.posts
+    .filter(p=>(vista.mod||!p.hidden)&&(!vista.sport||p.sport===vista.sport||p.sport==='entrambi')&&(!tipo||p.type===tipo))
+    .sort(ordini[vista.ordine]);
+  $('#lista').innerHTML=posts.map(disegnaPost).join('')||'<p class="vuoto">Ancora niente qui. Scrivi tu il primo post.</p>';
+}
+
+function finestra(html,alInvio,testo='Ok'){
+  const d=$('#finestra');
+  d.innerHTML=`<form novalidate>${html}<div class="errore" role="alert"></div><div class="azioni">${alInvio?'<button type="button" data-az="chiudi">Annulla</button>':''}<button class="primario">${testo}</button></div></form>`;
+  d.querySelector('form').onsubmit=async e=>{
+    e.preventDefault();
+    const errore=alInvio&&await alInvio(e.target);
+    if(errore) d.querySelector('.errore').textContent=errore;
+    else{d.close();disegna()}
+  };
+  if(!d.open) d.showModal();
+}
+
+function entra(){
+  finestra(`<h3>Chi sei?</h3>
+    <label for="nick">Nickname</label><input type="text" id="nick" maxlength="20" value="${esc(dati.utente?.nick||'')}">
+    <label>Usi già Land It?</label>
+    <label class="scelta"><input type="radio" name="rider" value="si"> Sì</label>
+    <label class="scelta"><input type="radio" name="rider" value="no"> Non ancora</label>
+    <p class="meta">Scrivere e votare è riservato a chi usa l’app. Gli altri possono leggere tutto.</p>`,
+  f=>{
+    const nick=f.querySelector('#nick').value.trim(), r=f.rider.value;
+    if(!nick) return 'Scegli un nickname.';
+    if(!r) return 'Dicci se usi già Land It.';
+    dati.utente={nick,rider:r==='si'};salva();
+  },'Entra');
+}
+
+// Ritorna true se si può agire, altrimenti spiega il perché
+function permesso(){
+  if(puoScrivere()) return true;
+  if(!dati.utente) entra();
+  else finestra('<h3>Solo per rider</h3><p>Per scrivere e votare serve usare Land It. Se hai iniziato, premi “Cambia” e aggiorna la risposta.</p>');
+  return false;
+}
+
+function rimpicciolisci(file){
+  return new Promise((ok,no)=>{
+    const img=new Image(), url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const k=Math.min(1,900/Math.max(img.width,img.height)), c=document.createElement('canvas');
+      c.width=img.width*k;c.height=img.height*k;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.75));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);no()};
+    img.src=url;
+  });
+}
+
+function nuovoPost(){
+  finestra(`<h3>Nuovo post</h3>
+    <label for="titolo">Titolo</label><input type="text" id="titolo" maxlength="100">
+    <label for="testo">Testo (facoltativo)</label><textarea id="testo" rows="4" maxlength="2000"></textarea>
+    <label for="psport">Sport</label><select id="psport"><option>snow</option><option>wake</option><option>entrambi</option></select>
+    <label for="ptipo">Tipo</label><select id="ptipo"><option>idea</option><option>bug</option><option>altro</option></select>
+    <label for="foto">Una foto (facoltativa)</label><input type="file" id="foto" accept="image/*">`,
+  async f=>{
+    const q=s=>f.querySelector(s), title=q('#titolo').value.trim(), file=q('#foto').files[0];
+    if(!title) return 'Manca il titolo.';
+    let photo='';
+    if(file){try{photo=await rimpicciolisci(file)}catch{return 'Non riesco a leggere questa foto.'}}
+    const p={id:id(),title,body:q('#testo').value.trim(),photo,sport:q('#psport').value,type:q('#ptipo').value,author:dati.utente.nick,up:1,voted:true,ts:Date.now(),status:'',comments:[],reports:0,hidden:false};
+    dati.posts.push(p);
+    if(!salva()){dati.posts.pop();return 'Spazio della demo esaurito: togli la foto.'}
+    vista.ordine='nuovi';vista.sport='';$('#tipo').value='';
+  },'Pubblica');
+}
+
+const trova=(p,c)=>{const post=dati.posts.find(x=>x.id===p);return c?tuttiCommenti(post).find(x=>x.id===c):post};
+const nuovoCommento=text=>({id:id(),author:dati.utente.nick,text,ts:Date.now(),replies:[],reports:0,hidden:false});
+
+const azioni={
+  nuovo:()=>permesso()&&nuovoPost(),
+  entra,
+  chiudi:()=>$('#finestra').close(),
+  ordine:b=>vista.ordine=b.v,
+  sport:b=>vista.sport=b.v,
+  apri:b=>vista.aperti.has(b.p)?vista.aperti.delete(b.p):vista.aperti.add(b.p),
+  vota:b=>{if(!permesso())return;const p=trova(b.p);p.voted=!p.voted;p.up+=p.voted?1:-1;salva()},
+  rispondi:b=>permesso()&&finestra('<h3>Rispondi</h3><textarea id="testo" rows="3" maxlength="500" aria-label="Risposta"></textarea>',f=>{
+    const t=f.querySelector('#testo').value.trim();
+    if(!t) return 'Scrivi qualcosa.';
+    trova(b.p,b.c).replies.push(nuovoCommento(t));salva();
+  },'Invia'),
+  segnala:b=>{trova(b.p,b.c).reports++;salva();finestra('<h3>Segnalato</h3><p>Grazie, un moderatore lo controllerà.</p>')},
+  nascondi:b=>{if(!vista.mod)return;const x=trova(b.p,b.c);x.hidden=!x.hidden;salva()},
+  mod:()=>finestra('<h3>Moderatore</h3><label for="pw">Password</label><input type="password" id="pw"><p class="meta">Nella demo la password è “rider”.</p>',f=>{
+    if(f.querySelector('#pw').value!=='rider') return 'Password sbagliata.';
+    vista.mod=true;
+  },'Entra'),
+  esci:()=>vista.mod=false,
+  privacy:()=>finestra('<h3>Privacy</h3><p>Questa è una demo: nickname, post e foto restano salvati solo nel tuo browser e non vengono inviati a nessuno. I caratteri grafici sono caricati da Google Fonts.</p><p>L’informativa definitiva arriverà con la versione vera.</p>'),
+  azzera:()=>finestra('<h3>Azzerare la demo?</h3><p>Cancella quello che hai scritto su questo dispositivo e rimette gli esempi.</p>',()=>{
+    localStorage.removeItem(CHIAVE);dati={posts:esempi(),utente:null};vista.aperti.clear();vista.mod=false;
+  },'Azzera')
+};
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-az]');
+  if(!b) return;
+  const az=b.dataset.az;
+  azioni[az](b.dataset);
+  if(['ordine','sport','apri','vota','nascondi','segnala','esci'].includes(az)) disegna();
+});
+$('#lista').addEventListener('submit',e=>{
+  e.preventDefault();
+  const testo=e.target.querySelector('input').value.trim();
+  if(!testo||!permesso()) return;
+  trova(e.target.dataset.p).comments.push(nuovoCommento(testo));salva();disegna();
+});
+$('#lista').addEventListener('change',e=>{
+  if(e.target.dataset.stato&&vista.mod){trova(e.target.dataset.stato).status=e.target.value;salva();disegna()}
+});
+$('#tipo').addEventListener('change',disegna);
+disegna();
+</script>
+</body>
+</html>
